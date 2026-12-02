@@ -301,11 +301,6 @@ function isValidIP(ip) {
 function vlessOverWSHandler(_x4) {
   return _vlessOverWSHandler.apply(this, arguments);
 }
-/**
- * Checks if a given UUID is present in the API response.
- * @param {string} targetUuid The UUID to search for.
- * @returns {Promise<boolean>} A Promise that resolves to true if the UUID is present in the API response, false otherwise.
- */
 function _vlessOverWSHandler() {
   _vlessOverWSHandler = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3(request) {
     var webSocketPair, _Object$values, _Object$values2, client, webSocket, address, portWithRandomLog, log, earlyDataHeader, readableWebSocketStream, remoteSocketWapper, udpStreamWrite, isDns;
@@ -333,7 +328,7 @@ function _vlessOverWSHandler() {
           readableWebSocketStream.pipeTo(new WritableStream({
             write: function write(chunk, controller) {
               return _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
-                var writer, _yield$processcloudfl, hasError, message, _yield$processcloudfl2, portRemote, _yield$processcloudfl3, addressRemote, rawDataIndex, _yield$processcloudfl4, cloudflareVersion, isUDP, cloudflareResponseHeader, rawClientData, _yield$handleUDPOutBo, write;
+                var writer, _yield$processcloudfl, hasError, message, _yield$processcloudfl2, portRemote, _yield$processcloudfl3, addressRemote, rawDataIndex, _yield$processcloudfl4, cloudflareVersion, isUDP, cloudflareResponseHeader, rawClientData, _yield$handleUDPOutBo, _write;
                 return _regenerator().w(function (_context2) {
                   while (1) switch (_context2.n) {
                     case 0:
@@ -401,8 +396,8 @@ function _vlessOverWSHandler() {
                       return handleUDPOutBound(webSocket, cloudflareResponseHeader, log);
                     case 8:
                       _yield$handleUDPOutBo = _context2.v;
-                      write = _yield$handleUDPOutBo.write;
-                      udpStreamWrite = write;
+                      _write = _yield$handleUDPOutBo.write;
+                      udpStreamWrite = _write;
                       udpStreamWrite(rawClientData);
                       return _context2.a(2);
                     case 9:
@@ -432,6 +427,11 @@ function _vlessOverWSHandler() {
   }));
   return _vlessOverWSHandler.apply(this, arguments);
 }
+/**
+ * Checks if a given UUID is present in the API response.
+ * @param {string} targetUuid The UUID to search for.
+ * @returns {Promise<boolean>} A Promise that resolves to true if the UUID is present in the API response, false otherwise.
+ */
 function checkUuidInApiResponse(_x5) {
   return _checkUuidInApiResponse.apply(this, arguments);
 }
@@ -469,18 +469,6 @@ function _checkUuidInApiResponse() {
 function getApiResponse() {
   return _getApiResponse.apply(this, arguments);
 }
-/**
- * Handles outbound TCP connections.
- *
- * @param {any} remoteSocket
- * @param {string} addressRemote The remote address to connect to.
- * @param {number} portRemote The remote port to connect to.
- * @param {Uint8Array} rawClientData The raw client data to write.
- * @param {any} webSocket The WebSocket to pass the remote socket to.
- * @param {Uint8Array} cloudflareResponseHeader The cloudflare response header.
- * @param {function} log The logging function.
- * @returns {Promise<void>} The remote socket.
- */
 function _getApiResponse() {
   _getApiResponse = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5() {
     return _regenerator().w(function (_context5) {
@@ -494,15 +482,21 @@ function _getApiResponse() {
   }));
   return _getApiResponse.apply(this, arguments);
 }
+/**
+ * Handles outbound TCP connections.
+ *
+ * @param {any} remoteSocket
+ * @param {string} addressRemote The remote address to connect to.
+ * @param {number} portRemote The remote port to connect to.
+ * @param {Uint8Array} rawClientData The raw client data to write.
+ * @param {any} webSocket The WebSocket to pass the remote socket to.
+ * @param {Uint8Array} cloudflareResponseHeader The cloudflare response header.
+ * @param {function} log The logging function.
+ * @returns {Promise<void>} The remote socket.
+ */
 function handleTCPOutBound(_x6, _x7, _x8, _x9, _x0, _x1, _x10) {
   return _handleTCPOutBound.apply(this, arguments);
 }
-/**
- *
- * @param {any} webSocketServer
- * @param {string} earlyDataHeader for ws 0rtt
- * @param {(info: string)=> void} log for ws 0rtt
- */
 function _handleTCPOutBound() {
   _handleTCPOutBound = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee8(remoteSocket, addressRemote, portRemote, rawClientData, webSocket, cloudflareResponseHeader, log) {
     var connectAndWrite, _connectAndWrite, retry, _retry, tcpSocket;
@@ -579,6 +573,12 @@ function _handleTCPOutBound() {
   }));
   return _handleTCPOutBound.apply(this, arguments);
 }
+/**
+ *
+ * @param {any} webSocketServer
+ * @param {string} earlyDataHeader for ws 0rtt
+ * @param {(info: string)=> void} log for ws 0rtt
+ */
 function makeReadableWebSocketStream(webSocketServer, earlyDataHeader, log) {
   var readableStreamCancel = false;
   var stream = new ReadableStream({
@@ -648,14 +648,6 @@ function makeReadableWebSocketStream(webSocketServer, earlyDataHeader, log) {
 function processcloudflareHeader(_x11, _x12) {
   return _processcloudflareHeader.apply(this, arguments);
 }
-/**
- *
- * @param {any} remoteSocket
- * @param {any} webSocket
- * @param {ArrayBuffer} cloudflareResponseHeader
- * @param {(() => Promise<void>) | null} retry
- * @param {*} log
- */
 function _processcloudflareHeader() {
   _processcloudflareHeader = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee9(cloudflareBuffer, userID) {
     var version, isValidUser, isUDP, slicedBuffer, slicedBufferString, uuids, checkUuidInApi, optLength, command, portIndex, portBuffer, portRemote, addressIndex, addressBuffer, addressType, addressLength, addressValueIndex, addressValue, dataView, ipv6, _i, _t4, _t5, _t6;
@@ -785,14 +777,17 @@ function _processcloudflareHeader() {
   }));
   return _processcloudflareHeader.apply(this, arguments);
 }
+/**
+ *
+ * @param {any} remoteSocket
+ * @param {any} webSocket
+ * @param {ArrayBuffer} cloudflareResponseHeader
+ * @param {(() => Promise<void>) | null} retry
+ * @param {*} log
+ */
 function remoteSocketToWS(_x13, _x14, _x15, _x16, _x17) {
   return _remoteSocketToWS.apply(this, arguments);
 }
-/**
- *
- * @param {string} base64Str
- * @returns
- */
 function _remoteSocketToWS() {
   _remoteSocketToWS = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee1(remoteSocket, webSocket, cloudflareResponseHeader, retry, log) {
     var remoteChunkCount, chunks, cloudflareHeader, hasIncomingData;
@@ -875,6 +870,11 @@ function _remoteSocketToWS() {
   }));
   return _remoteSocketToWS.apply(this, arguments);
 }
+/**
+ *
+ * @param {string} base64Str
+ * @returns
+ */
 function base64ToArrayBuffer(base64Str) {
   if (!base64Str) {
     return {
@@ -948,12 +948,6 @@ function stringify(arr) {
 function handleUDPOutBound(_x18, _x19, _x20) {
   return _handleUDPOutBound.apply(this, arguments);
 }
-/**
- *
- * @param {string} userID
- * @param {string | null} hostName
- * @returns {string}
- */
 function _handleUDPOutBound() {
   _handleUDPOutBound = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee11(webSocket, cloudflareResponseHeader, log) {
     var iscloudflareHeaderSent, transformStream, writer;
@@ -1048,6 +1042,12 @@ function _handleUDPOutBound() {
   }));
   return _handleUDPOutBound.apply(this, arguments);
 }
+/**
+ *
+ * @param {string} userID
+ * @param {string | null} hostName
+ * @returns {string}
+ */
 function getvlessConfig(userID, hostName) {
   var wvlessws = "vless://".concat(userID, "@").concat(CDNIP, ":8880?encryption=none&security=none&type=ws&host=").concat(hostName, "&path=%2F%3Fed%3D2560#").concat(hostName);
   var pvlesswstls = "vless://".concat(userID, "@").concat(CDNIP, ":8443?encryption=none&security=tls&type=ws&host=").concat(hostName, "&sni=").concat(hostName, "&fp=random&path=%2F%3Fed%3D2560#").concat(hostName);
